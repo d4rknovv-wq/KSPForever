@@ -1,0 +1,9 @@
+[package]
+name = "ksp-rust-accel"
+version = "0.1.0"
+edition = "2021"
+description = "Native Rust accelerator for Kerbal Space Program hot paths"
+
+[lib]
+name = "ksp_rust_accel"
+crate-type = ["cdylib", "rlib"]

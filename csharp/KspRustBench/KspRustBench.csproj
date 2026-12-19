@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <PlatformTarget>x64</PlatformTarget>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <KspManagedDir>d:\SteamLibrary\steamapps\common\Kerbal Space Program\KSP_x64_Data\Managed</KspManagedDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\Shared\NativeConfigNode.cs" Link="NativeConfigNode.cs" />
+    <Compile Include="..\Shared\NativeDragCube.cs" Link="NativeDragCube.cs" />
+    <Compile Include="..\Shared\NativeOcclusion.cs" Link="NativeOcclusion.cs" />
+    <Compile Include="..\Shared\NativeConduction.cs" Link="NativeConduction.cs" />
+    <Compile Include="..\Shared\NativeMassStats.cs" Link="NativeMassStats.cs" />
+    <Compile Include="..\Shared\NativeOrbit.cs" Link="NativeOrbit.cs" />
+    <Compile Include="..\Shared\NativeAeroStats.cs" Link="NativeAeroStats.cs" />
+    <Compile Include="..\Shared\NativeVesselStats.cs" Link="NativeVesselStats.cs" />
+    <Compile Include="..\Shared\NativePqsNormals.cs" Link="NativePqsNormals.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(KspManagedDir)\Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(KspManagedDir)\UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+</Project>

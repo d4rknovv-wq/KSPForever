@@ -1,0 +1,9 @@
+[workspace]
+resolver = "2"
+members = ["crates/ksp-rust-accel", "crates/ksp-forever"]
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+strip = true

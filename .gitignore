@@ -1,0 +1,26 @@
+# Rust build output
+target/
+
+# .NET / C# build output
+bin/
+obj/
+.vs/
+*.user
+
+# Native C++ / shader build output
+out/
+generated/
+*.obj
+*.lib
+*.exp
+*.pdb
+*.dll
+*.exe
+
+# Third-party proprietary SDKs (download separately to build from source)
+third_party/
+
+# Release archives and local logs
+*.zip
+*.log
+*.csv

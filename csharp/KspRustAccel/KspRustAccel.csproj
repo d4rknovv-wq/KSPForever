@@ -1,0 +1,57 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <PlatformTarget>x64</PlatformTarget>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <AssemblyName>KspRustAccel</AssemblyName>
+    <RootNamespace>KspRustAccel</RootNamespace>
+    <KspManagedDir>d:\SteamLibrary\steamapps\common\Kerbal Space Program\KSP_x64_Data\Managed</KspManagedDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Lib.Harmony" Version="2.2.2" />
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.net472" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="..\Shared\NativeConfigNode.cs" Link="NativeConfigNode.cs" />
+    <Compile Include="..\Shared\NativeDragCube.cs" Link="NativeDragCube.cs" />
+    <Compile Include="..\Shared\NativeOcclusion.cs" Link="NativeOcclusion.cs" />
+    <Compile Include="..\Shared\NativeConduction.cs" Link="NativeConduction.cs" />
+    <Compile Include="..\Shared\NativeMassStats.cs" Link="NativeMassStats.cs" />
+    <Compile Include="..\Shared\NativeOrbit.cs" Link="NativeOrbit.cs" />
+    <Compile Include="..\Shared\NativeAeroStats.cs" Link="NativeAeroStats.cs" />
+    <Compile Include="..\Shared\NativeVesselStats.cs" Link="NativeVesselStats.cs" />
+    <Compile Include="..\Shared\NativePqsNormals.cs" Link="NativePqsNormals.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(KspManagedDir)\Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(KspManagedDir)\UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.PhysicsModule">
+      <HintPath>$(KspManagedDir)\UnityEngine.PhysicsModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.IMGUIModule">
+      <HintPath>$(KspManagedDir)\UnityEngine.IMGUIModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.InputLegacyModule">
+      <HintPath>$(KspManagedDir)\UnityEngine.InputLegacyModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.TextRenderingModule">
+      <HintPath>$(KspManagedDir)\UnityEngine.TextRenderingModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+</Project>
