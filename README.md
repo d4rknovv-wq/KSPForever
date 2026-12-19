@@ -1,6 +1,12 @@
 # KSP Forever
 
+[![CI](https://github.com/d4rknovv-wq/KSPForever/actions/workflows/ci.yml/badge.svg)](https://github.com/d4rknovv-wq/KSPForever/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/d4rknovv-wq/KSPForever?label=Release)](https://github.com/d4rknovv-wq/KSPForever/releases/latest)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 **Native Rust launcher, Rust CPU engine accelerator, and modern GPU upscaling & Frame Generation suite (DLSS 4 / 4.5, FSR 3.1 / 4, Frame Generation, Reflex) for Kerbal Space Program 1.12.5 x64.**
+
+> **[Download Latest Release (v1.0.0)](https://github.com/d4rknovv-wq/KSPForever/releases/latest)** — includes `KSPForever-v1.0.0-win64.zip` and `SHA256SUMS.txt`.
 
 ---
 
@@ -46,6 +52,47 @@
 - Instant **`EN | RU`** language switcher (default: **English**), persisted in `KspRustAccel.cfg`.
 - Unified management for graphics presets, mods & profiles (`GameData_Disabled`), save ZIP backups & restore, ModuleManager cache clearing, and `KSP.log` diagnostics.
 - Automatically writes the selected DLSS-G preset (`A / B / C`) into the NVIDIA driver profile for `KSP_x64.exe` before launching.
+
+---
+
+## Benchmarks & Parity Verification
+
+All accelerated subsystems are verified against the stock C# reference implementations using **`KspRustBench`** (exact parity checks + microbenchmarks) and **33 automated Rust unit tests** (`cargo test --workspace`).
+
+### `KspRustBench` — Stock C# vs Rust (`.NET 10` JIT vs native Rust)
+
+| Subsystem | Parity Test Samples | Max Error | Mismatches | Stock C# | Rust FFI | Speedup |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| **Occlusion (Solar, small)** | 1,000 vessels (104,193 parts) | `4.40e-6` | `0` | 157.55 ms | 11.79 ms | **13.36×** |
+| **PQS Normals** | 256 verts, 450 tris × 20,000 | `3.91e-7` | `0` | 1,027.49 ms | 90.28 ms | **11.38×** |
+| **VesselStats** | 500 vessels (100 parts × 20,000) | `2.06e-6` | `0` | 512.47 ms | 55.09 ms | **9.30×** |
+| **Occlusion (Solar, large)** | 1,000 vessels (104,193 parts) | `4.40e-6` | `0` | 196.26 ms | 25.28 ms | **7.76×** |
+| **Occ.Convection** | 500 vessels (53,057 parts) | `2.46e-6` | `0` | 346.06 ms | 57.00 ms | **6.07×** |
+| **AeroStats (DragSetup)** | 500 vessels (52,035 parts) | `5.93e-7` | `0` | 49.72 ms | 10.75 ms | **4.63×** |
+| **ThermalIntegrationPass** | 1,000 vessels (100,949 parts × 2 RK2) | `0.00e+0` | `0` | 330.21 ms | 78.43 ms | **4.21×** |
+| **UpdateThermodynamics** | 500 vessels (40,054 parts) | `0.00e+0` | `0` | 294.24 ms | 73.18 ms | **4.02×** |
+| **Conduction** | 2,000 vessels (204,697 parts) | `0.00e+0` | `0` | 125.23 ms | 34.53 ms | **3.63×** |
+| **DragCube** | 100,000 samples | `2.44e-4` | `0` | 902.65 ms | 281.83 ms | **3.20×** |
+| **AeroIntegrate** | 500 vessels (300 parts × 5,000) | `0.00e+0` | `0` | 260.30 ms | 86.19 ms | **3.02×** |
+| **MassStats** | 2,000 vessels (272,796 parts) | `0.00e+0` | `0` | 240.86 ms | 129.87 ms | **1.85×** *(99.2% PhysX writes skipped)* |
+| **Orbit.UpdateFromUT** | 50,000 orbits (500,000 calls) | `0.00e+0` | `0` | 237.09 ms | 144.17 ms | **1.64×** |
+
+> **Note:** `KspRustBench` compares Rust against the modern **.NET 10** JIT compiler. Real-world gains over KSP 1.12.5's older **Unity 2019 Mono** runtime are larger.
+
+### Runtime Safety: `Shadow` Mode & Automated Tests
+- Every Rust subsystem supports **`Off | Shadow | Rust`** in `KspRustAccel.cfg` (or `KSPForever.exe → Advanced`).
+- **`Shadow` mode** runs the original stock C# code and the Rust implementation side-by-side during live gameplay and logs any divergence without altering physics state.
+- **33 automated unit tests** (`cargo test --workspace`):
+  - `27` in `ksp-rust-accel` (energy conservation, Keplerian elliptic/hyperbolic orbits, solar & shock occlusion, `DragCube` Hermite curves, `NaN`/zero-size safety, thread-pool panic safety).
+  - `6` in `ksp-forever` (config roundtrip, mod toggle/stock protection, save backup/restore, `KSP.log` parser, NVAPI DRS struct layout & live call).
+
+---
+
+## Security & `dxgi.dll` Transparency
+- `dxgi.dll` is placed in the KSP root **only** to bridge DX11 presentation into DX12 for Frame Generation (`DLSS-G`, `FSR FG`, `Multi-FG`).
+- Full source code is open and auditable in [`native/ksp-dxgi-proxy/dxgi_proxy.cpp`](native/ksp-dxgi-proxy/dxgi_proxy.cpp).
+- You can disable the `dxgi.dll` bridge with **one click** in `KSPForever.exe → Graphics → DX12 Bridge Compatibility` (or simply remove `dxgi.dll`) — upscaling (`DLSS`, `FSR`, `TAAU`) and all 14 Rust CPU accelerations continue working in standard DX11 mode.
+- Always verify downloaded archives against `SHA256SUMS.txt` attached to each GitHub Release.
 
 ---
 
